@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Ledger</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-background">
+    <nav class="navbar">
+        <h1 class="heading">
+            Ledger
+        </h1>
+        <div class="darkmode-card">
+            <img src="/dot-svgrepo-com.svg" alt="" srcset="" class="dot-img"> Dark
+        </div>
+    </nav>
+
+    <div class="grid-cards">
+        <div class="moneycards">
+            <div class="first-card" id="first-card">
+                <p class="budgttxt">
+                    Monthly Budget
+                </p>
+                <button class="edit-btn" id="editbtn">
+                    <img src="/pencil-svgrepo-com.svg" alt="" srcset="" class="pencil-img" style="height: 15px;">
+                    Edit
+                </button>
+            </div>
+            <div class="second-card" id="second-card">
+                <p class="actual-budget" id="actual-budget">
+                    $0.0
+                </p>
+            </div>
+
+            <div class="edit-box" style="display: none;" id="edit-box">
+                <div class="monthly-budget">
+                    <p class="budgttxt" style="color: #6366F1;">
+                        Monthly Budget
+                    </p>
+                    <div class="editing-indicator">
+                        Editing
+                    </div>
+                </div>
+                <input type="number" id="budget-input" class="enter-amount" placeholder="0.00" inputmode="decimal">
+                <div class="btn-box">
+                    <button class="sav-btn" id="sav-btn">
+                        Save
+                    </button>
+                    <button class="cncl-btn" id="cncl-btn">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="moneycards">
+            <div class="totaltxt-box">
+                <p class="total-expns">
+                    Total Expenses
+                </p>
+                <img src="/paper-alt-svgrepo-com.svg" alt="" srcset="" style="height: 40px;">
+            </div>
+            <p class="trx-amount" id="trx-amount">
+                
+            </p>
+            <p class="trx-desc">
+                Across <span class="numberoftrx"></span> logged transactions
+            </p>
+        </div>
+        <div class="moneycards">
+            <div class="surplus-cards">
+                <p class="srpls-dfct">
+                    <img src="/arrow-up-svgrepo-com.svg" alt="" srcset="" class="surplus" style="height: 20px; display: none;" id="surplusarrow">
+                    <img src="/arrow-down-svgrepo-com.svg" alt="" srcset="" class="deficit" style="height: 20px; display: none;" id="deficitarrow">
+                    <span id="surpdef">Surplus/Deficit</span>
+                </p>
+                <div class="surplus-card" id="surpluscard" style="display: none;">
+                    Surplus
+                </div>
+                <div class="deficit-card" id="deficitcard" style="display: none;">
+                    Deficit
+                </div>
+            </div>
+
+            <div class="amount-card">
+                <p class="amounttext">
+                    <span class="srpls-amount" id="srpls-amount">$0.0</span> 
+                </p>
+                <p class="surpdesc">
+                    <span class="attainment" id="attainment"></span> 
+                </p>
+            </div>
+        </div>
+    </div>
+
+
+<!--expense category to add exenses starts from here-->
+    <div class="expensesdiv"> <!--make this div in flex mode after you're done with expense card-->
+        <div class="addexpense-card">
+            <div class="textcontent">
+                <p class="addexpensetext">
+                    Add Expense
+                </p>
+                <p class="addexpensedesc">
+                    Record a new transaction to update your monthly balance
+                </p>
+            </div>
+            <div class="amt-box">
+                <p class="amountsection">
+                    Amount
+                </p>
+                <input type="number" id="expns-amount" class="expns-amount" placeholder=" 0.00" inputmode="decimal">
+            </div>
+            <div class="descbox">
+                <p class="box-head">
+                    Description
+                </p>
+                <input type="text" id="expns-desc" class="expns-desc" placeholder=" e.g. Trader Joe's groceries">
+            </div>
+            <div class="categorydiv">
+                <p class="expns-catg">
+                    Expense Category
+                </p>
+                <select name="expense-list" id="catg-list" class="catg-list"> 
+                    <option value="" disabled selected>-- Select a category --</option>
+                    <option value="Food" id="food">Food</option>
+                    <option value="Transport" id="Transport">Transport</option>
+                    <option value="Utilities" id="Utilities">Utilities</option>
+                    <option value="Education" id="Education">Education</option>
+                    <option value="Entertainment" id="Entertainment">Entertainment</option>
+                    <option value="Miscellaneous" id="Miscellaneous">Miscellaneous</option>
+                    <option value="Health Care" id="Health-Care">Health Care</option>
+                    <option value="Grooming" id="Grooming">Grooming</option>
+                </select>    
+            </div>
+            <button class="addexpense-btn" id="addexpense-btn">
+                Add Expense
+            </button>
+        </div>
+
+        <div class="expenseledger" id="expenseledger">
+            <div class="boxheading">
+                <p class="text1">
+                    Expenses
+                </p>
+
+                <p class="itemcount">
+                    <span id="numberofitems"></span> items
+                </p>
+            </div>
+            <div class="scroll-list" id="movinglist">
+            </div>
+        </div>
+    </div>
+</body>
+<script src="/index2.js"></script>
+</html>
