@@ -76,7 +76,7 @@ addexpensebtn.addEventListener('click', function(){
   expenseamount.classList.add('expenseamount');
   expenseamount.id = 'expenseamount';
   discardbtn.classList.add('discard-btn');
-  image.src = '/trash-svgrepo-com.svg';
+  image.src = 'https://raw.githubusercontent.com/thedevguy365/expense-tracker/0e7cd319f33a7a07c610a2abf8b72d79c2034cdd/trash-svgrepo-com.svg';
   image.style.height = '20px';
 
   discardbtn.append(image);
